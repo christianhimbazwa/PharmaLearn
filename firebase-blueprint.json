@@ -1,0 +1,161 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "Un module d'apprentissage pharmaceutique",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "subcategory": { "type": "string" },
+        "definition": { "type": "string" },
+        "explanation": { "type": "string" },
+        "examples": { "type": "array", "items": { "type": "string" } },
+        "summary": { "type": "string" },
+        "quiz": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "correctAnswer": { "type": "number" },
+              "explanation": { "type": "string" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "subcategory", "definition", "explanation", "summary", "quiz"]
+    },
+    "Drug": {
+      "title": "Drug",
+      "description": "Informations sur un médicament",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "class": { "type": "string" },
+        "mechanism": { "type": "string" },
+        "indications": { "type": "string" },
+        "dosage": { "type": "string" },
+        "sideEffects": { "type": "string" },
+        "contraindications": { "type": "string" },
+        "interactions": { "type": "string" }
+      },
+      "required": ["name", "class", "mechanism", "indications"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Suivi de la progression de l'utilisateur",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "completedCourseIds": { "type": "array", "items": { "type": "string" } },
+        "quizScores": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId"]
+    },
+    "CourseVisit": {
+      "title": "CourseVisit",
+      "description": "Une visite d'un module par un utilisateur",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhotoUrl": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "visitedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "courseId", "courseTitle", "visitedAt"]
+    },
+    "QuizScore": {
+      "title": "QuizScore",
+      "description": "Un score de quiz pour un étudiant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhotoUrl": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "score": { "type": "number" },
+        "total": { "type": "number" },
+        "percentage": { "type": "number" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "courseId", "courseTitle", "score", "total", "percentage", "submittedAt"]
+    },
+    "AcademicNotification": {
+      "title": "AcademicNotification",
+      "description": "Une annonce ou alerte diffusée par l'administration académique",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "courseId": { "type": "string" },
+        "courseTitle": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "sendEmail": { "type": "boolean" }
+      },
+      "required": ["type", "title", "content", "createdBy", "createdAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Un retour d'expérience ou signalement d'erreur par un étudiant",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhotoUrl": { "type": "string" },
+        "rating": { "type": "number" },
+        "category": { "type": "string" },
+        "comment": { "type": "string" },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "rating", "category", "comment", "submittedAt"]
+    }
+  },
+  "firestore": {
+    "courses": {
+      "schema": "Course",
+      "description": "Collection des cours disponibles"
+    },
+    "drugs": {
+      "schema": "Drug",
+      "description": "Collection des médicaments"
+    },
+    "users/{userId}/progress": {
+      "schema": "UserProgress",
+      "description": "Progression spécifique à l'utilisateur"
+    },
+    "course_visits": {
+      "schema": "CourseVisit",
+      "description": "Historique des visites des cours par les utilisateurs"
+    },
+    "quiz_scores": {
+      "schema": "QuizScore",
+      "description": "Scores des quiz résolus par les étudiants"
+    },
+    "academic_notifications": {
+      "schema": "AcademicNotification",
+      "description": "Annonces cliniques, révisions, nouveaux cours et quiz"
+    },
+    "feedbacks": {
+      "schema": "Feedback",
+      "description": "Commentaires, suggestions et bugs rapportés par les étudiants"
+    }
+  }
+}

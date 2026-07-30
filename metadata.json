@@ -1,0 +1,6 @@
+{
+  "name": "PharmalearnPro2026",
+  "description": "Une plateforme éducative complète pour les étudiants et professionnels en pharmacie, offrant plus de 500 cours, une base de données de médicaments, des quiz interactifs et des cas cliniques.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

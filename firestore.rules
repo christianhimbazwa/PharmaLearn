@@ -1,0 +1,162 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'christianhimbazwa@gmail.com' && request.auth.token.email_verified == true
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Entity Validations ---
+
+    function isValidCourse(data) {
+      return data.keys().hasAll(['title', 'category', 'subcategory', 'definition', 'explanation', 'summary', 'quiz']) 
+        && data.title is string && data.title.size() <= 500
+        && data.category is string && data.category.size() <= 200
+        && data.subcategory is string && data.subcategory.size() <= 200
+        && data.definition is string && data.definition.size() <= 5000
+        && data.explanation is string && data.explanation.size() <= 50000
+        && data.summary is string && data.summary.size() <= 10000
+        && data.quiz is list && data.quiz.size() <= 30;
+    }
+
+    function isValidDrug(data) {
+      return data.keys().hasAll(['name', 'class', 'mechanism', 'indications'])
+        && data.name is string && data.name.size() <= 200
+        && data.class is string && data.class.size() <= 500
+        && data.mechanism is string && data.mechanism.size() <= 10000
+        && data.indications is string && data.indications.size() <= 10000;
+    }
+
+    function isValidUserProgress(data, userId) {
+      return data.keys().hasAll(['userId'])
+        && data.userId == userId
+        && (!('completedCourseIds' in data) || (data.completedCourseIds is list && data.completedCourseIds.size() <= 1000))
+        && (!('quizScores' in data) || (data.quizScores is map));
+    }
+
+    function isValidCourseVisit(data) {
+      return data.keys().hasAll(['userId', 'userEmail', 'userName', 'userPhotoUrl', 'courseId', 'courseTitle', 'visitedAt'])
+        && data.userId == request.auth.uid
+        && data.userEmail is string && data.userEmail.size() <= 200
+        && data.userName is string && data.userName.size() <= 200
+        && data.userPhotoUrl is string && data.userPhotoUrl.size() <= 1000
+        && data.courseId is string && data.courseId.size() <= 200
+        && data.courseTitle is string && data.courseTitle.size() <= 500
+        && data.visitedAt is string && data.visitedAt.size() <= 100;
+    }
+
+    function isValidQuizScore(data) {
+      return data.keys().hasAll(['userId', 'userEmail', 'userName', 'userPhotoUrl', 'courseId', 'courseTitle', 'score', 'total', 'percentage', 'submittedAt'])
+        && data.userId == request.auth.uid
+        && data.userEmail is string && data.userEmail.size() <= 200
+        && data.userName is string && data.userName.size() <= 200
+        && data.userPhotoUrl is string && data.userPhotoUrl.size() <= 1000
+        && data.courseId is string && data.courseId.size() <= 200
+        && data.courseTitle is string && data.courseTitle.size() <= 500
+        && data.score is number && data.score >= 0
+        && data.total is number && data.total > 0
+        && data.percentage is number && data.percentage >= 0 && data.percentage <= 100
+        && data.submittedAt is string && data.submittedAt.size() <= 100;
+    }
+
+    function isValidAcademicNotification(data) {
+      return data.keys().hasAll(['type', 'title', 'content', 'createdBy', 'createdAt', 'sendEmail'])
+        && data.type is string && (data.type == 'revision_reminder' || data.type == 'new_course' || data.type == 'new_quiz' || data.type == 'administrative')
+        && data.title is string && data.title.size() <= 300
+        && data.content is string && data.content.size() <= 10000
+        && data.createdBy is string && data.createdBy == 'christianhimbazwa@gmail.com'
+        && data.createdAt is string && data.createdAt.size() <= 100
+        && data.sendEmail is bool;
+    }
+
+    function isValidFeedback(data) {
+      return data.keys().hasAll(['userId', 'userEmail', 'rating', 'category', 'comment', 'submittedAt'])
+        && data.userId == request.auth.uid
+        && data.userEmail is string && data.userEmail.size() <= 200
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.category is string && (data.category == 'bug' || data.category == 'suggestion' || data.category == 'compliment' || data.category == 'other')
+        && data.comment is string && data.comment.size() <= 2000
+        && data.submittedAt is string && data.submittedAt.size() <= 100
+        && (!('userName' in data) || (data.userName is string && data.userName.size() <= 200))
+        && (!('userPhotoUrl' in data) || (data.userPhotoUrl is string && data.userPhotoUrl.size() <= 1000));
+    }
+
+    // --- Collections ---
+
+    match /courses/{courseId} {
+      allow read: if true; // Publicly readable for education
+      allow create, update: if isSignedIn() && isValidCourse(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /drugs/{drugId} {
+      allow read: if true; // Publicly readable for education
+      allow create, update: if isSignedIn() && isValidDrug(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId}/progress/{progressId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserProgress(incoming(), userId);
+      allow update: if isOwner(userId) && isValidUserProgress(incoming(), userId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['completedCourseIds', 'quizScores', 'updatedAt']);
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId);
+    }
+
+    match /course_visits/{visitId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidCourseVisit(incoming());
+      allow update, delete: if false;
+    }
+
+    match /quiz_scores/{scoreId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidQuizScore(incoming());
+      allow update, delete: if false;
+    }
+
+    match /academic_notifications/{notificationId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.auth.token.email == 'christianhimbazwa@gmail.com' && isValidAcademicNotification(incoming());
+      allow update, delete: if isSignedIn() && request.auth.token.email == 'christianhimbazwa@gmail.com';
+    }
+
+    match /feedbacks/{feedbackId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() && isValidFeedback(incoming());
+      allow update, delete: if isAdmin();
+    }
+  }
+}
