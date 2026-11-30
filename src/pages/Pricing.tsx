@@ -31,7 +31,7 @@ import {
 const Pricing: React.FC = () => {
   const { user } = useAuth();
   const { currentPlan, isAdmin, openUpgradeModal } = useSubscription();
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>('quarterly');
 
   const [myRequests, setMyRequests] = useState<SubscriptionRequest[]>([]);
   const [allRequests, setAllRequests] = useState<SubscriptionRequest[]>([]);
@@ -187,7 +187,7 @@ const Pricing: React.FC = () => {
 
           {/* Billing cycle segmented control */}
           <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl self-start lg:self-auto">
-            {(['monthly', 'quarterly', 'annual'] as BillingCycle[]).map((cycle) => {
+            {(['quarterly', 'annual', 'monthly'] as BillingCycle[]).map((cycle) => {
               const active = billingCycle === cycle;
               return (
                 <button
@@ -201,8 +201,7 @@ const Pricing: React.FC = () => {
                   }`}
                 >
                   {BILLING_CYCLE_LABELS[cycle]}
-                  {cycle === 'quarterly' && ' · -20%'}
-                  {cycle === 'annual' && ' · -33%'}
+                  {cycle === 'annual' && ' · -20%'}
                 </button>
               );
             })}

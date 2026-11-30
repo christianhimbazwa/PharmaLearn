@@ -36,7 +36,7 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const [modalState, setModalState] = useState<UpgradeModalState>({
     isOpen: false,
     planId: 'student_pro',
-    billingCycle: 'monthly',
+    billingCycle: 'quarterly',
   });
 
   const isAdmin = Boolean(user?.email && user.email === ADMIN_EMAIL);
@@ -84,7 +84,7 @@ export const SubscriptionProvider: React.FC<{ children: React.ReactNode }> = ({ 
   const openUpgradeModal = (
     planId: Exclude<PlanId, 'free'> = 'student_pro',
     reason?: string,
-    billingCycle: BillingCycle = 'monthly'
+    billingCycle: BillingCycle = 'quarterly'
   ) => {
     setModalState({
       isOpen: true,

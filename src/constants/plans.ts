@@ -4,6 +4,13 @@ export const WHATSAPP_NUMBER_RAW = '243995435780';
 export const WHATSAPP_NUMBER_DISPLAY = '+243 995 435 780';
 export const ADMIN_EMAIL = 'christianhimbazwa@gmail.com';
 
+export const SOCIAL_LINKS = {
+  facebook: 'https://facebook.com/christianhimbazwa',
+  twitter: 'https://twitter.com/christianhimb',
+  linkedin: 'https://linkedin.com/in/christianhimbazwa',
+  github: 'https://github.com/christianhimbazwa',
+};
+
 export const PLAN_RANK: Record<PlanId, number> = {
   free: 0,
   student_pro: 1,
@@ -20,7 +27,7 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     isFree: true,
     pricing: {
       monthly: { amount: 0, label: '0 $', periodLabel: 'par mois' },
-      quarterly: { amount: 0, label: '0 $', periodLabel: 'pour 3 mois' },
+      quarterly: { amount: 0, label: '0 $', periodLabel: 'par trimestre' },
       annual: { amount: 0, label: '0 $', periodLabel: 'par an' },
     },
     features: [
@@ -38,9 +45,9 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     audience: 'Étudiants en Pharmacie',
     recommended: true,
     pricing: {
-      monthly: { amount: 5, label: '5 $', periodLabel: 'par mois' },
-      quarterly: { amount: 12, label: '12 $', periodLabel: 'pour 3 mois', savings: '-20%' },
-      annual: { amount: 40, label: '40 $', periodLabel: 'par an', savings: '-33%' },
+      quarterly: { amount: 2.5, label: '2,5 $', periodLabel: 'par trimestre' },
+      monthly: { amount: 1, label: '1 $', periodLabel: 'par mois' },
+      annual: { amount: 8, label: '8 $', periodLabel: 'par an', savings: '-20%' },
     },
     features: [
       'Tous les cours complets (BAC 1 à P2 inclus)',
@@ -57,9 +64,9 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     tagline: 'Maîtrise clinique avancée & laboratoire IA illimité.',
     audience: 'Internes & Pharmaciens',
     pricing: {
-      monthly: { amount: 12, label: '12 $', periodLabel: 'par mois' },
-      quarterly: { amount: 30, label: '30 $', periodLabel: 'pour 3 mois', savings: '-17%' },
-      annual: { amount: 95, label: '95 $', periodLabel: 'par an', savings: '-34%' },
+      quarterly: { amount: 5, label: '5 $', periodLabel: 'par trimestre' },
+      monthly: { amount: 2, label: '2 $', periodLabel: 'par mois' },
+      annual: { amount: 16, label: '16 $', periodLabel: 'par an', savings: '-20%' },
     },
     features: [
       'Tout le forfait Étudiant Pro inclus',
@@ -76,9 +83,9 @@ export const SUBSCRIPTION_PLANS: SubscriptionPlan[] = [
     tagline: 'Licences multi-comptes pour universités et équipes.',
     audience: 'Établissements & Groupes (B2B2C)',
     pricing: {
-      monthly: { amount: 45, label: 'Dès 45 $', periodLabel: 'par mois' },
-      quarterly: { amount: 120, label: 'Dès 120 $', periodLabel: 'pour 3 mois', savings: '-11%' },
-      annual: { amount: 390, label: 'Dès 390 $', periodLabel: 'par an', savings: '-28%' },
+      quarterly: { amount: 15, label: '15 $', periodLabel: 'par trimestre' },
+      monthly: { amount: 6, label: '6 $', periodLabel: 'par mois' },
+      annual: { amount: 48, label: '48 $', periodLabel: 'par an', savings: '-20%' },
     },
     features: [
       '10 à 100+ comptes étudiants ou préparateurs',

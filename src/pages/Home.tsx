@@ -1493,10 +1493,10 @@ const Home = () => {
                     </h3>
                     <div className="mt-4 mb-5 pb-4 border-b border-current/10 flex items-baseline gap-1.5">
                       <span className="text-2xl font-display font-bold tabular-nums">
-                        {plan.pricing.monthly.label}
+                        {plan.pricing.quarterly.label}
                       </span>
                       <span className={`text-xs ${isRecommended ? 'text-slate-300' : 'text-slate-500'}`}>
-                        {plan.pricing.monthly.periodLabel}
+                        {plan.pricing.quarterly.periodLabel}
                       </span>
                     </div>
                     <ul className="space-y-2.5 mb-6">

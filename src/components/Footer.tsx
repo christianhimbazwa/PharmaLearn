@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Pill, Github, Twitter, Linkedin, Mail, MessageCircle } from 'lucide-react';
-import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_RAW } from '../constants/plans';
+import { Pill, Github, Twitter, Linkedin, Mail, MessageCircle, Facebook } from 'lucide-react';
+import { SOCIAL_LINKS, WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_RAW } from '../constants/plans';
 
 const Footer = () => {
   return (
@@ -50,7 +50,19 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="https://linkedin.com/in/christianhimbazwa" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-emerald-600 text-sm flex items-center">
+                <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-emerald-600 text-sm flex items-center">
+                  <Facebook className="w-4 h-4 mr-2" />
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-emerald-600 text-sm flex items-center">
+                  <Twitter className="w-4 h-4 mr-2" />
+                  Twitter
+                </a>
+              </li>
+              <li>
+                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-emerald-600 text-sm flex items-center">
                   <Linkedin className="w-4 h-4 mr-2" />
                   LinkedIn
                 </a>
@@ -63,13 +75,16 @@ const Footer = () => {
             © {new Date().getFullYear()} PharmaLearn Pro. Développé par Christian Himbazwa.
           </p>
           <div className="flex space-x-6">
-            <a href="https://twitter.com/christianhimb" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-emerald-600">
+            <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-gray-400 hover:text-emerald-600">
+              <Facebook className="w-5 h-5" />
+            </a>
+            <a href={SOCIAL_LINKS.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="text-gray-400 hover:text-emerald-600">
               <Twitter className="w-5 h-5" />
             </a>
-            <a href="https://linkedin.com/in/christianhimbazwa" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-emerald-600">
+            <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-gray-400 hover:text-emerald-600">
               <Linkedin className="w-5 h-5" />
             </a>
-            <a href="https://github.com/christianhimbazwa" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-emerald-600">
+            <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-gray-400 hover:text-emerald-600">
               <Github className="w-5 h-5" />
             </a>
           </div>

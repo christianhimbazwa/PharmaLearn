@@ -172,7 +172,7 @@ const WhatsAppPaymentModal: React.FC = () => {
                 2. Durée d&apos;abonnement
               </label>
               <div className="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl">
-                {(['monthly', 'quarterly', 'annual'] as BillingCycle[]).map((cycle) => (
+                {(['quarterly', 'annual', 'monthly'] as BillingCycle[]).map((cycle) => (
                   <button
                     key={cycle}
                     type="button"
@@ -184,6 +184,7 @@ const WhatsAppPaymentModal: React.FC = () => {
                     }`}
                   >
                     {BILLING_CYCLE_LABELS[cycle]}
+                    {cycle === 'annual' && ' (-20%)'}
                   </button>
                 ))}
               </div>
