@@ -126,6 +126,42 @@
         "submittedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "userEmail", "rating", "category", "comment", "submittedAt"]
+    },
+    "UserSubscription": {
+      "title": "UserSubscription",
+      "description": "Forfait payant actif ou expiré attribué à un utilisateur",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "plan": { "type": "string", "enum": ["free", "student_pro", "excellence", "institution"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "quarterly", "annual"] },
+        "status": { "type": "string", "enum": ["active", "expired"] },
+        "activatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "userName", "plan", "billingCycle", "status", "activatedBy", "updatedAt"]
+    },
+    "SubscriptionRequest": {
+      "title": "SubscriptionRequest",
+      "description": "Demande de version payante initiée via WhatsApp",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "planId": { "type": "string", "enum": ["student_pro", "excellence", "institution"] },
+        "planName": { "type": "string" },
+        "billingCycle": { "type": "string", "enum": ["monthly", "quarterly", "annual"] },
+        "priceLabel": { "type": "string" },
+        "whatsappPhone": { "type": "string" },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "userName", "planId", "planName", "billingCycle", "priceLabel", "whatsappPhone", "note", "status", "createdAt"]
     }
   },
   "firestore": {
@@ -156,6 +192,14 @@
     "feedbacks": {
       "schema": "Feedback",
       "description": "Commentaires, suggestions et bugs rapportés par les étudiants"
+    },
+    "user_subscriptions": {
+      "schema": "UserSubscription",
+      "description": "Abonnements actifs gérés par l'administrateur"
+    },
+    "subscription_requests": {
+      "schema": "SubscriptionRequest",
+      "description": "Demandes d'abonnement payant initiées pour paiement WhatsApp"
     }
   }
 }
